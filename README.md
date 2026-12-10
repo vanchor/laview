@@ -54,3 +54,7 @@ jsDelivr кэширует файл до 12 часов. Чтобы новая в�
 | Высота списка | после изменения плиток `Lampa.Layer.update()` |
 
 Проверено: Lampa 3.5.1 (приложение top.rootu.lampa 1.12.9, lite), Online Mod с балансером HDrezka, Sharp Android TV 11.
+
+## TimeSync: общие тайм-коды без CUB Premium
+
+Отдельный плагин `timesync.js` и сервер `timesync-worker/` — см. [TIMESYNC.md](TIMESYNC.md).
