@@ -21,7 +21,7 @@
   if (window.timesync_plugin_loaded) return;
   window.timesync_plugin_loaded = true;
 
-  var VERSION = '0.1.0';
+  var VERSION = '0.1.1';
   var PUSH_DELAY = 90 * 1000;     // пачка изменений во время просмотра
   var PULL_EVERY = 10 * 60 * 1000;
   var PULL_MIN_GAP = 60 * 1000;   // при открытии карточек не чаще раза в минуту
@@ -300,6 +300,13 @@
     });
   }
 
+  // пароль не показываем открытым текстом в настройках
+  function maskToken(item) {
+    var el = item ? $(item) : $('.settings-param[data-name="timesync_token"]');
+    var t = token();
+    el.find('.settings-param__value').text(t ? '••••••••' : 'не задан');
+  }
+
   function addSettings() {
     if (!Lampa.SettingsApi) return;
 
@@ -324,7 +331,9 @@
     Lampa.SettingsApi.addParam({
       component: 'timesync',
       param: {name: 'timesync_token', type: 'input', values: '', 'default': '', placeholder: 'пароль'},
-      field: {name: 'Пароль', description: 'Тот же, что TOKEN на сервере.'}
+      field: {name: 'Пароль', description: 'Тот же, что TOKEN на сервере.'},
+      onRender: function (item) { setTimeout(function () { maskToken(item); }, 0); },
+      onChange: function () { setTimeout(function () { maskToken(); }, 0); }
     });
 
     Lampa.SettingsApi.addParam({
